@@ -1,7 +1,7 @@
 {
   "proxy": {
     "type": "string",
-    "default": "http://127.0.0.1:7993",
+    "default": "",
     "description": "网络代理",
     "hint": "访问森空岛接口用的代理，留空则直连；本机梯子端口通常是 127.0.0.1:7993"
   },
@@ -29,8 +29,8 @@
   },
   "admin_ids": {
     "type": "string",
-    "default": "1423687955",
+    "default": "",
     "description": "管理员用户ID（可用 /卫戍 查 他人战绩）",
-    "hint": "填你的微信 sender_id，多个用英文逗号分隔"
+    "hint": "填你的 QQ 号，多个用英文逗号分隔"
   }
 }

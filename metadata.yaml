@@ -3,7 +3,7 @@ display_name: 卫戍协议助手
 desc: 森空岛扫码绑定，查询明日方舟卫戍协议战绩，新对局自动播报到群（含组队战报大图）
 version: v1.1.0
 author: Hakuin123
-repo: https://gitee.com/rsqjd/astrbot_plugin_weizhu
+repo: https://github.com/Saberafter/astrbot_plugin_weizhu
 astrbot_version: ">=4.10.0"
 tags:
   - 明日方舟

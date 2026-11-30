@@ -12,6 +12,9 @@ from datetime import datetime
 import httpx
 from PIL import Image, ImageDraw, ImageFont
 
+LINUX_FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+LINUX_FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+WQY_FONT = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
 FONT = "C:/Windows/Fonts/msyh.ttc"
 FONT_B = "C:/Windows/Fonts/msyhbd.ttc"
 
@@ -43,6 +46,11 @@ SOLO_RANGE = {"FUNNY": "1–4", "NORMAL": "5–8", "HARD": "9–14", "ABYSS": "1
 
 
 def font(size, bold=False):
+    noto_path = LINUX_FONT_B if bold else LINUX_FONT
+    if os.path.exists(noto_path):
+        return ImageFont.truetype(noto_path, size, index=2)
+    if os.path.exists(WQY_FONT):
+        return ImageFont.truetype(WQY_FONT, size)
     return ImageFont.truetype(FONT_B if bold else FONT, size)
 
 

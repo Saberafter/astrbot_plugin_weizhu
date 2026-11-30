@@ -53,7 +53,7 @@ class WeizhuPlugin(Star):
         except (TypeError, ValueError):
             self.qr_timeout = 100
         self.push_default = bool(config.get("push_enabled_default", True))
-        raw_admins = config.get("admin_ids", "1423687955")
+        raw_admins = config.get("admin_ids", "")
         if isinstance(raw_admins, (list, tuple)):
             self.admin_ids = [str(x).strip() for x in raw_admins if str(x).strip()]
         else:
@@ -530,12 +530,12 @@ class WeizhuPlugin(Star):
         lines = []
         for sender_id, b in self.bindings.items():
             lines.append(
-                f"• {b.get('nickname') or '未知'}  UID:{b.get('uid') or '?'}  (微信:{sender_id})"
+                f"• {b.get('nickname') or '未知'}  UID:{b.get('uid') or '?'}  (QQ:{sender_id})"
             )
         return "\n".join(lines)
 
     def _resolve_bound_user(self, target: str):
-        """按 昵称/森空岛UID/微信ID 找到已绑定用户，返回 (sender_id, binding)。"""
+        """按 昵称/森空岛UID/QQ号 找到已绑定用户，返回 (sender_id, binding)。"""
         target = (target or "").strip()
         if not target:
             return None, None
@@ -698,14 +698,14 @@ class WeizhuPlugin(Star):
     ):
         """[管理员] 查询指定用户的最近战绩（含通过次数）
 
-        用法: /卫戍 查 <昵称/UID/微信ID> [场数，默认20]
+        用法: /卫戍 查 <昵称/UID/QQ号> [场数，默认20]
         """
         if not self._is_admin(event):
             yield event.plain_result("⚠️ 仅管理员可用")
             return
         if not target:
             yield event.plain_result(
-                "用法: /卫戍 查 <昵称/UID/微信ID> [场数]\n"
+                "用法: /卫戍 查 <昵称/UID/QQ号> [场数]\n"
                 "已绑定用户：\n" + self._bound_user_list_text()
             )
             return
@@ -749,14 +749,14 @@ class WeizhuPlugin(Star):
     async def cmd_admin_stats(self, event: AstrMessageEvent, target: str = ""):
         """[管理员] 查询指定用户的赛季统计数据
 
-        用法: /卫戍 查统计 <昵称/UID/微信ID>
+        用法: /卫戍 查统计 <昵称/UID/QQ号>
         """
         if not self._is_admin(event):
             yield event.plain_result("⚠️ 仅管理员可用")
             return
         if not target:
             yield event.plain_result(
-                "用法: /卫戍 查统计 <昵称/UID/微信ID>\n"
+                "用法: /卫戍 查统计 <昵称/UID/QQ号>\n"
                 "已绑定用户：\n" + self._bound_user_list_text()
             )
             return
